@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tobacco Profit Calculator (GA presets)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>🚬 Tobacco Profit Calculator</h1>
+    <p class="sub">
+      Green = profitable + meets margin threshold. Red = losing money or weak margin.
+      <span class="tiny">GA presets are based on GA Dept. of Revenue rates (cigarettes $0.37/pack of 20; $3.70/carton of 10). See “Presets”.</span>
+    </p>
+
+    <section class="presets">
+      <div class="presetTitle">Presets</div>
+      <div class="presetBtns">
+        <button id="gaPackBtn" class="secondary">Use GA Cigarette Tax (Pack of 20)</button>
+        <button id="gaCartonBtn" class="secondary">Use GA Cigarette Tax (Carton)</button>
+        <button id="clearTaxBtn" class="secondary">Clear Tax</button>
+      </div>
+    </section>
+
+    <section class="grid">
+      <label>
+        Retail price per <b>pack</b> ($)
+        <input id="retailPack" type="number" step="0.01" placeholder="9.99" />
+      </label>
+
+      <label>
+        Wholesale cost per <b>pack</b> ($)
+        <input id="wholesalePack" type="number" step="0.01" placeholder="6.20" />
+      </label>
+
+      <label>
+        Tax per <b>pack</b> ($)
+        <input id="taxPack" type="number" step="0.0001" placeholder="0.37 (GA pack tax preset)" />
+      </label>
+
+      <label>
+        Packs sold per day
+        <input id="packsPerDay" type="number" step="1" placeholder="85" />
+      </label>
+
+      <label>
+        Retail price per <b>carton</b> ($) <span class="tiny">(optional)</span>
+        <input id="retailCarton" type="number" step="0.01" placeholder="99.90" />
+      </label>
+
+      <label>
+        Wholesale cost per <b>carton</b> ($) <span class="tiny">(optional)</span>
+        <input id="wholesaleCarton" type="number" step="0.01" placeholder="62.00" />
+      </label>
+
+      <label>
+        Tax per <b>carton</b> ($) <span class="tiny">(optional)</span>
+        <input id="taxCarton" type="number" step="0.0001" placeholder="3.70 (GA carton tax preset)" />
+      </label>
+
+      <label>
+        Cartons sold per day <span class="tiny">(optional)</span>
+        <input id="cartonsPerDay" type="number" step="1" placeholder="0" />
+      </label>
+
+      <label>
+        “Good” margin threshold (%) <span class="tiny">(packs)</span>
+        <input id="threshold" type="number" step="0.1" value="10" />
+      </label>
+    </section>
+
+    <div class="actions">
+      <button id="calcBtn">Calculate</button>
+      <button id="resetBtn" class="secondary">Reset</button>
+    </div>
+
+    <section class="resultWrap">
+      <section id="resultPack" class="result neutral" aria-live="polite">
+        <div class="badge" id="badgePack">Pack → Enter numbers</div>
+
+        <div class="stats">
+          <div class="stat"><div class="label">Profit / Pack</div><div class="value" id="profitPerPack">$0.00</div></div>
+          <div class="stat"><div class="label">Margin %</div><div class="value" id="marginPct">0.0%</div></div>
+          <div class="stat"><div class="label">Daily Profit</div><div class="value" id="dailyProfit">$0.00</div></div>
+          <div class="stat"><div class="label">Weekly Profit</div><div class="value" id="weeklyProfit">$0.00</div></div>
+        </div>
+
+        <p class="note" id="notePack"></p>
+      </section>
+
+      <section id="resultCarton" class="result neutral" aria-live="polite">
+        <div class="badge" id="badgeCarton">Carton → Optional</div>
+
+        <div class="stats">
+          <div class="stat"><div class="label">Profit / Carton</div><div class="value" id="profitPerCarton">$0.00</div></div>
+          <div class="stat"><div class="label">Profit / Pack (from carton)</div><div class="value" id="profitPerPackFromCarton">$0.00</div></div>
+          <div class="stat"><div class="label">Daily Profit</div><div class="value" id="dailyProfitCarton">$0.00</div></div>
+          <div class="stat"><div class="label">Weekly Profit</div><div class="value" id="weeklyProfitCarton">$0.00</div></div>
+        </div>
+
+        <p class="note" id="noteCarton"></p>
+      </section>
+    </section>
+
+    <section class="compare">
+      <h2>📊 Pack vs Carton Comparison</h2>
+      <p class="tiny">If you fill in carton fields, this will tell you which sale type earns more profit per “equivalent pack”.</p>
+      <div class="compareBox" id="compareBox">Fill in carton fields to compare.</div>
+    </section>
+
+    <footer class="footer">
+      Quick rule: if carton profit per equivalent pack is way lower, cartons are “volume play” not “margin play”.
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
